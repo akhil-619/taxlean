@@ -1,0 +1,7 @@
+where,what,category
+s.11 (11 links),"link text is a bare list item e.g. ""III"" in ""Schedules II, III…""",a: parser artefact (label matches target)
+"87(1)(A), 88(1)(A)","""sub-clauses (i) to (iv)"" — these exist under clause (b); tree placed items (A),(B) under (1)",a: parser placement
+511(10),"""sub-clause (i) or (ii)"" in closing words; several clauses have (i),(ii)",a: ambiguous for parser
+293(2)(b),"section 142(1) of Income-tax Act, 1961 (no ""the"")",a: other-Act filter miss
+536(2)(v),section 132A — repealed-Act savings clause,a: other-Act filter miss
+9(10)(iv),website indents (iv) at clause level,a/b: formatting only

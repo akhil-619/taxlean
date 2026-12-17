@@ -1,0 +1,6 @@
+name = "taxlean"
+version = "0.1.0"
+defaultTargets = ["TaxLean"]
+
+[[lean_lib]]
+name = "TaxLean"
