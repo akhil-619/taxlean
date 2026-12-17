@@ -1,20 +1,50 @@
 ![build](https://github.com/akhil-619/taxlean/actions/workflows/build.yml/badge.svg)
 
-# TaxLean — Indian income-tax computation for tax year 2026-27 in Lean 4
+# TaxLean: India's Income-tax Act, 2025 in Lean 4
 
-A Lean 4 formalization of individual income-tax computation for **tax year 2026-27 (FY 2026-27)** under the **Income-tax Act, 2025** as amended by the **Finance Act, 2026**.
+We put India's new **Income-tax Act, 2025** (as amended by the **Finance Act, 2026**) and the **Income-tax Rules, 2026** into [Lean 4](https://lean-lang.org/), a proof assistant. Then we asked it questions about how the law works, and had the answers **proved** by Lean's kernel for every income level, not tested on a few examples.
 
-Built without Mathlib (Lean 4 core/Std only), with money represented in micro-rupees so every percentage in the Act becomes exact integer arithmetic.
+**Authors:** **Pakala Akhil** ([@PakalaAkhil](https://x.com/PakalaAkhil)) and **CA Gaddam Srivarsha** ([@SriVarshaGaddam](https://x.com/SriVarshaGaddam)), over 50+ hours. Inspired by Kuber Mehta's [Leanvidhan](https://github.com/Kuberwastaken/leanvidhan).
 
-> **Work in progress (status as of 2026-12-17).** Two tracks:
-> - **Track A — computation engine: complete.** Full `lake build` passes with no `sorry`, no `native_decide` and only Lean's standard axioms (`tools/audit.sh`). Headline results are in `TaxLean/Theorems.lean`, including monotonicity of the final tax and the income points where earning more costs more than the extra income.
-> - **Track B — whole-Act cross-reference audit: first release.** Every cross-reference in the Act (as amended by FA 2026) checked down to clause level, with a Lean proof that 3,742 references resolve and 3 named ones don't. See [`reports/cross_reference_audit.md`](reports/cross_reference_audit.md).
->
-> See [`STATUS.md`](STATUS.md) and [`reports/whole_act_audit.md`](reports/whole_act_audit.md).
+> **Not tax advice.** This is an educational and research project, not tax, legal or accounting advice. Consult a qualified professional for your own situation. See [`SOURCES.md`](SOURCES.md).
 
-> **Not tax advice.** This is an educational/research formalization, not tax, legal or accounting advice. See [`SOURCES.md`](SOURCES.md).
+## Key results
+
+All amounts are tax year 2026-27, after 4% cess and ₹10 rounding. "Income" means total (taxable) income, after deductions such as the standard deduction.
+
+**When earning more costs more than you earn** ([`TaxLean/Theorems.lean`](TaxLean/Theorems.lean))
+- Total tax **never falls** as income rises, for every taxpayer category: proved for all incomes.
+- Old regime, resident below 60: **₹0** at ₹5,00,000 and **₹13,000** at ₹5,00,010 (no marginal relief on the s.156(1) rebate).
+- New regime, ₹12L to ₹12.7L: each extra ₹1 earned costs **₹1.04** (marginal relief + 4% cess). The same happens just above the ₹50L, ₹1cr and ₹2cr surcharge thresholds (and ₹5cr in the old regime).
+
+**Old vs new regime** ([`TaxLean/RegimeTable.lean`](TaxLean/RegimeTable.lean))
+- The old regime only costs less once extra deductions (80C, HRA, home-loan interest, …) reach **₹4.87L** at ₹13L income, **₹7.08L** at ₹20L, a flat **≈₹7.75L from ₹24L to ₹5 crore**, then rising (≈₹59L at ₹6cr). Each figure is proved to be the exact minimum.
+
+**Equity capital gains and the ₹12L rebate** ([`TaxLean/CapitalGains.lean`](TaxLean/CapitalGains.lean))
+- ₹12L salary → ₹0, but ₹10L salary + ₹2L short-term equity gains → **₹41,600**.
+- ₹12L salary + ₹60,000–₹1,25,000 long-term equity gains → **₹62,400**, even though the gains themselves are below the ₹1.25L threshold.
+- An unclear phrase in s.156(2)(b) is worth **₹31,200**: ₹52,000 or ₹83,200 depending on how it is read.
+
+**Cross-references: 4 citation slips** ([`reports/cross_reference_audit.md`](reports/cross_reference_audit.md), [`reports/work3_results.md`](reports/work3_results.md))
+- Checked: 3,742 internal references in the Act (to clause level, 8,191 provisions), 2,497 website links, 443 table-row references, and 1,539 references in the Rules.
+- Four citation slips, all confirmed in the Gazette text. None changes anyone's tax.
+
+| # | Where | Written | Should be |
+|---|---|---|---|
+| F1 | Act s.36(9) | section 32(1)(h) | section 32(h) (s.32 has no sub-sections) |
+| F2 | Act s.71(2) | section 70(zd) or (zf) | section 70(1)(zd) or (zf) |
+| F3 | Act s.71(3) | section 70(ze) | section 70(1)(ze) |
+| R1 | Rule 189A(1)(g), G.S.R. 961(E) | section 337(1) [Table: Sl. No. 2] | section 337 (Table: Sl. No. 2) (s.337 has no sub-sections) |
+
+Plus one website-only issue: Schedule II, item 17 is hyperlinked to s.10 of the 2025 Act instead of s.10(15) of the 1961 Act.
+
+## Check it yourself
+
+Every claim above is a Lean theorem. `lake build` re-checks all of them, and `tools/audit.sh` confirms no `sorry`, no `native_decide`, and only Lean's three standard axioms. GitHub runs both on every push (badge above). Build steps are below.
 
 ---
+
+## Technical overview
 
 ## What this project models
 
@@ -35,7 +65,7 @@ For each category the model applies the relevant slabs, rebate under s.156, surc
 
 ### Out of scope
 
-- Special-rate incomes (e.g. capital gains under ss.196–198, winnings under s.194, other special rates).
+- Special-rate incomes in the main engine (`Model.lean`). Equity capital gains under ss.196 and 198 are covered separately in `TaxLean/CapitalGains.lean`, for new-regime residents with income up to ₹50L; winnings (s.194) and other special rates are not modelled.
 - Agricultural income.
 - HUF, AOP/BOI, artificial juridical persons, firms, companies, co-operatives, local authorities and other non-individual assessees.
 - Computation of total income, deductions, exemptions, TDS/advance tax, interest, penalties or refunds.
