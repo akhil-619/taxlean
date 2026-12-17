@@ -1,3 +1,5 @@
+![build](https://github.com/akhil-619/taxlean/actions/workflows/build.yml/badge.svg)
+
 # TaxLean — Indian income-tax computation for tax year 2026-27 in Lean 4
 
 A Lean 4 formalization of individual income-tax computation for **tax year 2026-27 (FY 2026-27)** under the **Income-tax Act, 2025** as amended by the **Finance Act, 2026**.
