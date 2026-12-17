@@ -50,11 +50,14 @@ def breakEvenTable : List (Nat × Nat × Nat × Nat) := [
   (4800000, 774984, 766651, 733318),
   (4900000, 774984, 766651, 733318),
   (5000000, 774984, 766651, 733318),
+  (5377000, 377273, 374582, 364582),
   (6000000, 774986, 766653, 733319),
   (7500000, 774986, 766653, 733319),
   (10000000, 774986, 766653, 733319),
+  (10367000, 367394, 364380, 353380),
   (15000000, 774987, 766653, 733320),
   (20000000, 774987, 766653, 733320),
+  (20268000, 267371, 264496, 252996),
   (50000000, 774988, 766654, 733321),
   (50100000, 774988, 766654, 733321),
   (60000000, 5907836, 5899502, 5866169),
@@ -69,7 +72,9 @@ theorem table_correct :
   decide +kernel
 
 /-- Headline: at ₹24 lakh and at ₹5 crore of income alike, a resident below 60
-needs ₹7,74,984+ of extra deductions before the old regime is no worse. -/
+needs ₹7,74,984+ of extra deductions before the old regime is no worse.
+NOT flat in between: just above the new regime's surcharge thresholds the
+break-even dips (see `breakEven_dips`). -/
 theorem breakEven_24L : isBreakEven .oldResidentBelow60 2400000 774984 = true := by
   decide +kernel
 
@@ -80,6 +85,17 @@ theorem breakEven_5cr : isBreakEven .oldResidentBelow60 50000000 774988 = true :
 regime's surcharge stops at 25%), so the break-even keeps rising: ₹59 lakh at
 ₹6 crore, ₹94 lakh at ₹10 crore (both rows are in `breakEvenTable`). -/
 theorem breakEven_6cr : isBreakEven .oldResidentBelow60 60000000 5907836 = true := by
+  decide +kernel
+
+/-- The dips just above the new regime's surcharge thresholds (the lowest
+points found by a ₹1,000-step scan of ₹24L–₹5cr): ₹3.77L at ₹53.77L,
+₹3.67L at ₹1.0367cr, ₹2.67L at ₹2.0268cr. Below each threshold the old regime
+(lower income after deductions) still pays no surcharge while the new regime
+already does. -/
+theorem breakEven_dips :
+    isBreakEven .oldResidentBelow60 5377000 377273 = true ∧
+    isBreakEven .oldResidentBelow60 10367000 367394 = true ∧
+    isBreakEven .oldResidentBelow60 20268000 267371 = true := by
   decide +kernel
 
 theorem breakEven_10cr : isBreakEven .oldResidentBelow60 100000000 9411485 = true := by

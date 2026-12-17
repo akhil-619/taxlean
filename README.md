@@ -18,7 +18,7 @@ All amounts are tax year 2026-27, after 4% cess and ₹10 rounding. "Income" mea
 - New regime, ₹12L to ₹12.7L: each extra ₹1 earned costs **₹1.04** (marginal relief + 4% cess). The same happens just above the ₹50L, ₹1cr and ₹2cr surcharge thresholds (and ₹5cr in the old regime).
 
 **Old vs new regime** ([`TaxLean/RegimeTable.lean`](TaxLean/RegimeTable.lean))
-- The old regime only costs less once extra deductions (80C, HRA, home-loan interest, …) reach **₹4.87L** at ₹13L income, **₹7.08L** at ₹20L, a flat **≈₹7.75L from ₹24L to ₹5 crore**, then rising (≈₹59L at ₹6cr). Each figure is proved to be the exact minimum.
+- The old regime only costs less once extra deductions (80C, HRA, home-loan interest, …) reach **₹4.87L** at ₹13L income, **₹7.08L** at ₹20L, and **≈₹7.75L for most incomes from ₹24L to ₹5 crore**, then rising (≈₹59L at ₹6cr). It is *not* flat: just above the new regime's ₹50L, ₹1cr and ₹2cr surcharge thresholds it dips, to as low as ₹3.77L (at ₹53.77L), ₹3.67L (at ₹1.0367cr) and ₹2.67L (at ₹2.0268cr), because the new regime starts paying surcharge while the old regime's lower income doesn't yet. Each listed figure is proved to be the exact minimum (`table_correct`, `breakEven_dips`).
 
 **Equity capital gains and the ₹12L rebate** ([`TaxLean/CapitalGains.lean`](TaxLean/CapitalGains.lean))
 - ₹12L salary → ₹0, but ₹10L salary + ₹2L short-term equity gains → **₹41,600**.
@@ -165,7 +165,7 @@ The earlier heuristic prototype ([`tools/act_struct.py`](tools/act_struct.py), [
 
 Full results: `reports/work3_results.md`.
 
-- `TaxLean/Regime.lean`, `TaxLean/RegimeTable.lean`: exact old-vs-new regime break-even deductions, proved minimal for 48 incomes x 3 age groups (`table_correct`, `isBreakEven_spec`). Resident below 60: ₹4.87L at ₹13L income; ≈₹7.75L flat from ₹24L to ₹5cr; rising above that (≈₹59L at ₹6cr, ≈₹94L at ₹10cr).
+- `TaxLean/Regime.lean`, `TaxLean/RegimeTable.lean`: exact old-vs-new regime break-even deductions, proved minimal for 51 incomes x 3 age groups (`table_correct`, `isBreakEven_spec`). Resident below 60: ₹4.87L at ₹13L income; ≈₹7.75L for most incomes from ₹24L to ₹5cr, dipping to ₹2.67–3.77L just above the ₹50L/₹1cr/₹2cr surcharge thresholds; rising above that (≈₹59L at ₹6cr, ≈₹94L at ₹10cr).
 - `TaxLean/CapitalGains.lean` (ss.196, 198, 156): ₹10L salary + ₹2L STCG pays ₹41,600 (`twelve_lakh_with_stcg`); ₹12L salary + ₹60k-₹1.25L LTCG pays ₹62,400 for every amount in that range (`taxfree_ltcg_costs_62400`); the unclear phrase in s.156(2)(b) is worth ₹31,200 (`reading_matters`).
 - `tools/work3/table_refs.py`: 613 table-row references (Act + Rules), sub-section-aware; 0 broken in the Act.
 - `tools/work3/rules_refs.py`: Income-tax Rules, 2026 (341 items from incometaxindia.gov.in) checked against the Act. 1,116 section/clause references, 170 table-row references and 253 rule-to-rule references. One candidate slip, **R1**: Rule 189A cites "section 337(1)", but s.337 has no sub-sections; confirmed in the Gazette text, G.S.R. 961(E), 30-10-2026 (`reports/work3_findings.csv`).
