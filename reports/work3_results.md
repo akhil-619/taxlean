@@ -21,7 +21,7 @@ How much in extra deductions/exemptions (80C, HRA, home-loan interest, the stand
 
 - `table_correct`: for all 51 incomes × 3 age groups, the old regime is no worse at that amount and strictly worse with ₹1 less.
 - `isBreakEven_spec`: that makes it the exact minimum (any smaller deduction loses).
-- Dips: just above the new regime's surcharge thresholds, the new regime starts paying surcharge while the old regime (lower income after deductions) does not yet, so the break-even falls. The bands and lowest points come from a ₹1,000-step scan (`tools/work3/breakeven_scan.lean`); the three lowest points are proved in `breakEven_dips`. The scan itself is an `#eval`, not a proof.
+- Dips: just above the new regime's surcharge thresholds, the new regime crosses into a higher surcharge tier before the old regime (lower income after deductions) does, so the break-even falls. The bands and lowest points come from a ₹1,000-step scan (`tools/work3/breakeven_scan.lean`); the three lowest points are proved in `breakEven_dips`. The scan itself is an `#eval`, not a proof.
 - Above ₹5cr the old regime's 37% surcharge band applies while the new regime's surcharge stops at 25% (from ₹2cr), so the break-even keeps rising (still ₹7.75L at ₹5.01cr because of marginal relief, then ₹59L at ₹6cr, ₹94L at ₹10cr).
 - The ₹12L zero-tax point means the new regime is never worse up to ₹12L (`new_regime_free_upto_12L`).
 

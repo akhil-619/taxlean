@@ -89,9 +89,8 @@ theorem breakEven_6cr : isBreakEven .oldResidentBelow60 60000000 5907836 = true 
 
 /-- The dips just above the new regime's surcharge thresholds (the lowest
 points found by a ₹1,000-step scan of ₹24L–₹5cr): ₹3.77L at ₹53.77L,
-₹3.67L at ₹1.0367cr, ₹2.67L at ₹2.0268cr. Below each threshold the old regime
-(lower income after deductions) still pays no surcharge while the new regime
-already does. -/
+₹3.67L at ₹1.0367cr, ₹2.67L at ₹2.0268cr. There the new regime crosses into a higher
+surcharge tier before the old regime (lower income after deductions) does. -/
 theorem breakEven_dips :
     isBreakEven .oldResidentBelow60 5377000 377273 = true ∧
     isBreakEven .oldResidentBelow60 10367000 367394 = true ∧

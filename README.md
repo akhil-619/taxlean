@@ -2,7 +2,7 @@
 
 # TaxLean: India's Income-tax Act, 2025 in Lean 4
 
-We put India's new **Income-tax Act, 2025** (as amended by the **Finance Act, 2026**) and the **Income-tax Rules, 2026** into [Lean 4](https://lean-lang.org/), a proof assistant. Then we asked it questions about how the law works, and had the answers **proved** by Lean's kernel for every income level, not tested on a few examples.
+We put India's new **Income-tax Act, 2025** (as amended by the **Finance Act, 2026**) and the **Income-tax Rules, 2026** into [Lean 4](https://lean-lang.org/), a proof assistant. Then we asked it questions about how the law works, and had the answers **proved** by Lean's kernel rather than tested on a few examples: some hold for every income level (e.g. total tax never falls as income rises), others are proved exactly at the incomes stated.
 
 **Authors:** **Pakala Akhil** ([@PakalaAkhil](https://x.com/PakalaAkhil)) and **CA Gaddam Srivarsha** ([@SriVarshaGaddam](https://x.com/SriVarshaGaddam)), over 50+ hours. Inspired by Kuber Mehta's [Leanvidhan](https://github.com/Kuberwastaken/leanvidhan).
 
@@ -18,7 +18,7 @@ All amounts are tax year 2026-27, after 4% cess and ₹10 rounding. "Income" mea
 - New regime, ₹12L to ₹12.7L: each extra ₹1 earned costs **₹1.04** (marginal relief + 4% cess). The same happens just above the ₹50L, ₹1cr and ₹2cr surcharge thresholds (and ₹5cr in the old regime).
 
 **Old vs new regime** ([`TaxLean/RegimeTable.lean`](TaxLean/RegimeTable.lean))
-- The old regime only costs less once extra deductions (80C, HRA, home-loan interest, …) reach **₹4.87L** at ₹13L income, **₹7.08L** at ₹20L, and **≈₹7.75L for most incomes from ₹24L to ₹5 crore**, then rising (≈₹59L at ₹6cr). It is *not* flat: just above the new regime's ₹50L, ₹1cr and ₹2cr surcharge thresholds it dips, to as low as ₹3.77L (at ₹53.77L), ₹3.67L (at ₹1.0367cr) and ₹2.67L (at ₹2.0268cr), because the new regime starts paying surcharge while the old regime's lower income doesn't yet. Each listed figure is proved to be the exact minimum (`table_correct`, `breakEven_dips`).
+- The old regime only costs less once extra deductions (80C, HRA, home-loan interest, …) reach **₹4.87L** at ₹13L income, **₹7.08L** at ₹20L, and **≈₹7.75L for most incomes from ₹24L to ₹5 crore**, then rising (≈₹59L at ₹6cr). It is *not* flat: just above the new regime's ₹50L, ₹1cr and ₹2cr surcharge thresholds it dips, to as low as ₹3.77L (at ₹53.77L), ₹3.67L (at ₹1.0367cr) and ₹2.67L (at ₹2.0268cr), because the new regime crosses into a higher surcharge tier before the old regime's lower income does. Each listed figure is proved to be the exact minimum (`table_correct`, `breakEven_dips`).
 
 **Equity capital gains and the ₹12L rebate** ([`TaxLean/CapitalGains.lean`](TaxLean/CapitalGains.lean))
 - ₹12L salary → ₹0, but ₹10L salary + ₹2L short-term equity gains → **₹41,600**.
